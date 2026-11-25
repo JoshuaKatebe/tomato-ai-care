@@ -56,7 +56,7 @@ export function Navbar() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 h-16 border-b border-[#D5E2D8] bg-[#F6F8F5]/92 backdrop-blur-md">
+    <header className="sticky top-0 z-40 h-16 border-t-[3px] border-t-[#C8232C] border-b border-b-[#D5E2D8] bg-[#F6F8F5]/92 backdrop-blur-md">
       <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-6">
         <Link
           href="/"
@@ -64,7 +64,7 @@ export function Navbar() {
         >
           <TomatoCalyxMark className="h-8 w-8 shrink-0 transition-transform duration-200 group-hover:scale-[1.03] sm:h-9 sm:w-9" />
           <span className="font-display truncate text-sm font-bold tracking-tight text-[#0E2B1F] sm:text-base">
-            Tomato AI Care
+            Tomato <span className="text-[#C8232C]">AI</span> Care
           </span>
         </Link>
 
@@ -87,7 +87,9 @@ export function Navbar() {
                 }`}
               >
                 <Icon
-                  className="hidden h-4 w-4 sm:inline-block"
+                  className={`hidden h-4 w-4 sm:inline-block ${
+                    isActive ? "text-[#F59A9E]" : ""
+                  }`}
                   strokeWidth={1.75}
                 />
                 <span className="sm:hidden">{item.shortLabel}</span>
@@ -104,9 +106,9 @@ export function Navbar() {
                 ? `Active AI model: ${health.ai.modelId}`
                 : "Checking AI engine status"
             }
-            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#D5E2D8] bg-white px-3 py-1 text-xs font-medium text-[#0E2B1F]"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#F3C6C8] bg-[#FDF2F2] px-3 py-1 text-xs font-medium text-[#0E2B1F]"
           >
-            <Cpu className="h-3.5 w-3.5 text-[#D4491A]" strokeWidth={1.75} />
+            <Cpu className="h-3.5 w-3.5 text-[#C8232C]" strokeWidth={1.75} />
             <span>{health ? health.ai.label : "Checking"}</span>
           </span>
 

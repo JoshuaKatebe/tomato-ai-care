@@ -10,10 +10,13 @@
   --forest-soft: #17402f;
   --sage: #ebf2ec;
   --sage-strong: #dce8de;
-  --accent: #d4491a;
-  --accent-hover: #b83c12;
-  --terracotta: #d4491a;
-  --terracotta-hover: #b83c12;
+  --accent: #c8232c;
+  --accent-hover: #a61b22;
+  --accent-soft: #fdf2f2;
+  --accent-border: #f3c6c8;
+  --accent-on-dark: #f59a9e;
+  --terracotta: #c8232c;
+  --terracotta-hover: #a61b22;
   --border-subtle: #d5e2d8;
 }
 
@@ -27,6 +30,9 @@
   --color-sage-strong: var(--sage-strong);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-border: var(--accent-border);
+  --color-accent-on-dark: var(--accent-on-dark);
   --color-terracotta: var(--terracotta);
   --color-terracotta-hover: var(--terracotta-hover);
   --color-border-subtle: var(--border-subtle);

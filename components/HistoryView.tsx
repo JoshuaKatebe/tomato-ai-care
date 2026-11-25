@@ -154,7 +154,7 @@ export function HistoryView({
 
             <Link
               href="/dashboard"
-              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#D4491A] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#B83C12]"
+              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#C8232C] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_10px_24px_-12px_rgba(200,35,44,0.65)] transition-colors hover:bg-[#A61B22]"
             >
               <ScanLine className="h-4 w-4" strokeWidth={1.75} />
               Open Dashboard
@@ -183,10 +183,10 @@ export function HistoryView({
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[#D5E2D8] bg-white p-4">
+            <div className="rounded-2xl border border-[#D5E2D8] border-t-2 border-t-[#C8232C] bg-white p-4">
               <div className="flex items-center justify-between text-xs font-medium text-[#42594D]">
                 <span>Most Frequent Class</span>
-                <Filter className="h-4 w-4 text-[#D4491A]" />
+                <Filter className="h-4 w-4 text-[#C8232C]" />
               </div>
               <p className="mt-2 truncate font-display text-lg font-semibold text-[#0E2B1F]">
                 {mostFrequentName}
@@ -268,14 +268,14 @@ export function HistoryView({
               <button
                 type="button"
                 onClick={onStartNewScan}
-                className="mt-4 inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#D4491A] px-5 py-2 text-sm font-semibold text-white hover:bg-[#B83C12]"
+                className="mt-4 inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#C8232C] px-5 py-2 text-sm font-semibold text-white hover:bg-[#A61B22]"
               >
                 Open Leaf Scanner
               </button>
             ) : (
               <Link
                 href="/dashboard"
-                className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#D4491A] px-5 py-2 text-sm font-semibold text-white hover:bg-[#B83C12]"
+                className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#C8232C] px-5 py-2 text-sm font-semibold text-white hover:bg-[#A61B22]"
               >
                 Open Dashboard
               </Link>

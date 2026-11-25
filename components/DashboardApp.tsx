@@ -216,10 +216,10 @@ export function DashboardApp() {
           </p>
         </div>
 
-        <div className="rounded-2xl border border-[#D5E2D8] bg-white p-4">
+        <div className="rounded-2xl border border-[#D5E2D8] border-t-2 border-t-[#C8232C] bg-white p-4">
           <div className="flex items-center justify-between text-xs font-medium text-[#42594D]">
             <span>Top Detected Class</span>
-            <TrendingUp className="h-4 w-4 text-[#D4491A]" strokeWidth={1.75} />
+            <TrendingUp className="h-4 w-4 text-[#C8232C]" strokeWidth={1.75} />
           </div>
           <p className="mt-2 truncate font-display text-lg font-bold text-[#0E2B1F]">
             {mostFrequentInfo ? mostFrequentInfo.name : "No scans yet"}
@@ -238,7 +238,7 @@ export function DashboardApp() {
         <div className="rounded-2xl border border-[#D5E2D8] bg-[#EBF2EC]/75 p-4">
           <div className="flex items-center justify-between text-xs font-medium text-[#42594D]">
             <span>Active Runtime Stack</span>
-            <Cpu className="h-4 w-4 text-[#D4491A]" strokeWidth={1.75} />
+            <Cpu className="h-4 w-4 text-[#C8232C]" strokeWidth={1.75} />
           </div>
           <p className="mt-2 truncate font-display text-base font-bold text-[#0E2B1F]">
             {health ? health.ai.label : "Checking..."}
@@ -278,10 +278,10 @@ export function DashboardApp() {
               <span>{tab.label}</span>
               {tab.id === "history" && stats.totalScans > 0 && (
                 <span
-                  className={`rounded-full px-1.5 py-0.5 font-mono text-[10px] ${
+                  className={`rounded-full px-1.5 py-0.5 font-mono text-[10px] font-semibold ${
                     isActive
-                      ? "bg-white/20 text-white"
-                      : "bg-white text-[#0E2B1F]"
+                      ? "bg-[#C8232C] text-white"
+                      : "border border-[#F3C6C8] bg-[#FDF2F2] text-[#C8232C]"
                   }`}
                 >
                   {stats.totalScans}
@@ -335,7 +335,11 @@ export function DashboardApp() {
                       </div>
                       <div className="h-2 w-full overflow-hidden rounded-full bg-[#EBF2EC]">
                         <div
-                          className="h-full rounded-full bg-[#0E2B1F]"
+                          className={`h-full rounded-full ${
+                            entry.slug === "healthy"
+                              ? "bg-[#0E2B1F]"
+                              : "bg-[#C8232C]"
+                          }`}
                           style={{ width: `${Math.max(4, entry.pct)}%` }}
                         />
                       </div>

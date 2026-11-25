@@ -35,10 +35,10 @@ export function DiseaseGuide() {
               key={category}
               type="button"
               onClick={() => setSelectedCategory(category)}
-              className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+              className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                 active
-                  ? "border-[#0E2B1F] bg-[#0E2B1F] text-[#F9FAF8]"
-                  : "border-[#DCE6DF] bg-white text-[#4D6257] hover:border-[#0E2B1F] hover:text-[#0E2B1F]"
+                  ? "border-[#C8232C] bg-[#C8232C] text-white"
+                  : "border-[#DCE6DF] bg-white text-[#4D6257] hover:border-[#C8232C] hover:text-[#C8232C]"
               }`}
             >
               {category}
@@ -59,7 +59,7 @@ export function DiseaseGuide() {
           >
             <div className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-mono text-xs font-semibold text-[#E05A1E]">
+                <span className="font-mono text-xs font-semibold text-[#C8232C]">
                   CATEGORY {disease.index}
                 </span>
                 <div className="flex items-center gap-2">

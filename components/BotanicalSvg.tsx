@@ -5,7 +5,7 @@ import { useId } from "react";
 /**
  * Bespoke Tomato AI Care brand mark:
  * Optical focus ring enclosing a stylized tomato calyx and leaf midrib
- * with an offset heirloom-vermilion accent dot.
+ * with an offset ripe-tomato crimson accent dot.
  */
 export function TomatoCalyxMark({ className = "h-8 w-8" }: { className?: string }) {
   return (
@@ -34,7 +34,7 @@ export function TomatoCalyxMark({ className = "h-8 w-8" }: { className?: string 
         opacity="0.55"
       />
       {/* Offset heirloom tomato berry fill */}
-      <circle cx="19.2" cy="20.4" r="6.4" fill="#D4491A" />
+      <circle cx="19.2" cy="20.4" r="6.4" fill="#C8232C" />
       {/* Botanical outline & serrated calyx */}
       <path
         d="M18 13.8C14.1 13.8 11.4 16.5 11.4 20.1C11.4 23.8 14.3 26.4 18 26.4C21.7 26.4 24.6 23.8 24.6 20.1C24.6 16.5 21.9 13.8 18 13.8Z"
@@ -70,7 +70,7 @@ export function BotanicalUnderline({ className = "" }: { className?: string }) {
         d="M3 11.5 C 48 4.2, 108 13.8, 166 7.4 C 194 4.5, 218 6.8, 237 9.6"
         pathLength={1}
         fill="none"
-        stroke="#D4491A"
+        stroke="#C8232C"
         strokeWidth="3.4"
         strokeLinecap="round"
         className="svg-draw-underline"
@@ -127,10 +127,10 @@ export function BotanicalSpecimenSeal({
           cy="70"
           r="38"
           fill="none"
-          stroke="#0E2B1F"
+          stroke="#C8232C"
           strokeWidth="1"
           strokeDasharray="2.5 3.5"
-          strokeOpacity="0.3"
+          strokeOpacity="0.4"
         />
         <text
           fill="#0E2B1F"
@@ -156,7 +156,7 @@ export function BotanicalSpecimenSeal({
           strokeLinecap="round"
           strokeLinejoin="round"
         />
-        <circle cx="20" cy="9" r="2.2" fill="#D4491A" />
+        <circle cx="20" cy="9" r="2.2" fill="#C8232C" />
       </svg>
     </div>
   );
@@ -175,7 +175,7 @@ export function SpecimenCalipers({
   className?: string;
 }) {
   const strokeColor = active
-    ? "#D4491A"
+    ? "#C8232C"
     : tone === "photo"
       ? "#F6F8F5"
       : "#0E2B1F";
@@ -329,7 +329,7 @@ export function BotanicalSectionRule() {
           strokeLinecap="round"
           strokeOpacity="0.45"
         />
-        <circle cx="560" cy="14" r="3.2" fill="#D4491A" />
+        <circle cx="560" cy="14" r="3.2" fill="#C8232C" />
       </svg>
     </div>
   );
@@ -383,7 +383,7 @@ export function LeafVeinScanner() {
         y1="32"
         x2="96"
         y2="32"
-        stroke="#D4491A"
+        stroke="#C8232C"
         strokeWidth="2"
         strokeLinecap="round"
         className="svg-scan-beam"
@@ -451,7 +451,7 @@ export function HatchedConfidenceMeter({ value }: { value: number }) {
         cx={Math.max(10, Math.min(310, (316 * clamped) / 100 + 2))}
         cy="9"
         r="4"
-        fill="#D4491A"
+        fill="#C8232C"
       />
     </svg>
   );
@@ -492,7 +492,7 @@ export function PressedLeafEmptyMark({
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <circle cx="24" cy="12" r="2.2" fill="#D4491A" />
+      <circle cx="24" cy="12" r="2.2" fill="#C8232C" />
     </svg>
   );
 }

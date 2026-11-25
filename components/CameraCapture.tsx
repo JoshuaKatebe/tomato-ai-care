@@ -188,7 +188,7 @@ export function CameraCapture({
 
         {status === "initializing" && (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 p-6 text-center text-[#F6F8F5]">
-            <Camera className="h-7 w-7 animate-pulse text-[#E9A389]" strokeWidth={1.75} />
+            <Camera className="h-7 w-7 animate-pulse text-[#F59A9E]" strokeWidth={1.75} />
             <p className="text-sm font-medium">Starting camera viewfinder...</p>
             <p className="text-xs text-[#CFE0D4]">
               Grant browser camera permission if prompted.
@@ -240,7 +240,7 @@ export function CameraCapture({
             type="button"
             disabled={status !== "ready"}
             onClick={handleCaptureFrame}
-            className="inline-flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-full bg-[#D4491A] px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-[#B83C12] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45"
+            className="inline-flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-full bg-[#C8232C] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_10px_24px_-12px_rgba(200,35,44,0.65)] transition-all hover:bg-[#A61B22] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45 disabled:shadow-none"
           >
             <Camera className="h-4 w-4" strokeWidth={1.75} />
             <span>Capture Leaf</span>

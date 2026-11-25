@@ -244,10 +244,10 @@ export function LeafScannerPanel({
                 type="button"
                 disabled={isLoadingSample}
                 onClick={handleLoadSampleLeaf}
-                className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border border-[#D5E2D8] bg-[#EBF2EC] px-3 py-1.5 text-xs font-semibold text-[#0E2B1F] transition-colors hover:border-[#0E2B1F] disabled:opacity-60"
+                className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border border-[#F3C6C8] bg-[#FDF2F2] px-3 py-1.5 text-xs font-semibold text-[#0E2B1F] transition-colors hover:border-[#C8232C] disabled:opacity-60"
               >
                 <FlaskConical
-                  className="h-3.5 w-3.5 text-[#D4491A]"
+                  className="h-3.5 w-3.5 text-[#C8232C]"
                   strokeWidth={1.75}
                 />
                 <span>{isLoadingSample ? "Loading..." : "Sample Leaf"}</span>
@@ -322,8 +322,8 @@ export function LeafScannerPanel({
               onDrop={onDrop}
               className={`relative flex min-h-[270px] cursor-pointer flex-col items-center justify-center overflow-hidden rounded-2xl border-2 border-dashed p-6 text-center transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E2B1F] ${
                 isDragging
-                  ? "border-[#D4491A] bg-[#FFF4EE]"
-                  : "border-[#B9CBBF] bg-[#EBF2EC]/75 hover:border-[#0E2B1F]"
+                  ? "border-[#C8232C] bg-[#FDF2F2]"
+                  : "border-[#B9CBBF] bg-[#EBF2EC]/75 hover:border-[#C8232C]/60"
               }`}
             >
               <BotanicalGridBackdrop />
@@ -404,7 +404,7 @@ export function LeafScannerPanel({
                 type="button"
                 disabled={!selectedFile || isAnalyzing}
                 onClick={handleAnalyze}
-                className="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#D4491A] px-5 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-[#B83C12] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45"
+                className="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#C8232C] px-5 py-3 text-sm font-semibold text-white shadow-[0_10px_24px_-12px_rgba(200,35,44,0.65)] transition-all duration-200 hover:bg-[#A61B22] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45 disabled:shadow-none"
               >
                 <Sparkles className="h-4 w-4" strokeWidth={1.75} />
                 <span>
@@ -516,13 +516,13 @@ export function LeafScannerPanel({
                         key={candidate.disease}
                         className={`rounded-xl border p-3 ${
                           idx === 0
-                            ? "border-[#0E2B1F] bg-[#0E2B1F] text-[#F6F8F5]"
+                            ? "border-[#0E2B1F] border-t-2 border-t-[#C8232C] bg-[#0E2B1F] text-[#F6F8F5]"
                             : "border-[#D5E2D8] bg-[#F6F8F5] text-[#0E2B1F]"
                         }`}
                       >
                         <span
                           className={`block font-mono text-[11px] ${
-                            idx === 0 ? "text-[#E9A389]" : "text-[#42594D]"
+                            idx === 0 ? "text-[#F59A9E]" : "text-[#42594D]"
                           }`}
                         >
                           Rank {idx + 1}
@@ -551,7 +551,7 @@ export function LeafScannerPanel({
                   {activeDisease.culturalCareTips.map((tip) => (
                     <li key={tip} className="flex items-start gap-2">
                       <CheckCircle2
-                        className="mt-0.5 h-4 w-4 shrink-0 text-[#D4491A]"
+                        className="mt-0.5 h-4 w-4 shrink-0 text-[#C8232C]"
                         strokeWidth={1.75}
                       />
                       <span>{tip}</span>
@@ -580,16 +580,16 @@ export function LeafScannerPanel({
                     <button
                       type="button"
                       onClick={onOpenArchive}
-                      className="cursor-pointer font-semibold text-[#0E2B1F] transition-colors hover:text-[#D4491A]"
+                      className="cursor-pointer font-semibold text-[#0E2B1F] transition-colors hover:text-[#C8232C]"
                     >
                       View in Field History
                     </button>
                   )}
                 </div>
 
-                <div className="flex items-start gap-2.5 rounded-xl bg-[#EBF2EC]/70 p-3 text-xs text-[#42594D]">
+                <div className="flex items-start gap-2.5 rounded-xl border border-[#F3C6C8] bg-[#FDF2F2] p-3 text-xs text-[#42594D]">
                   <Info
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[#D4491A]"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[#C8232C]"
                     strokeWidth={1.75}
                   />
                   <p>
@@ -622,9 +622,9 @@ export function LeafScannerPanel({
                 {CAPTURE_TIPS.map((tip, idx) => (
                   <div
                     key={tip.title}
-                    className="rounded-xl border border-[#D5E2D8] bg-[#F6F8F5] p-4"
+                    className="rounded-xl border border-[#D5E2D8] border-t-2 border-t-[#C8232C] bg-[#F6F8F5] p-4"
                   >
-                    <span className="font-mono text-xs font-semibold text-[#D4491A]">
+                    <span className="font-mono text-xs font-semibold text-[#C8232C]">
                       0{idx + 1}
                     </span>
                     <p className="mt-1.5 font-display text-sm font-semibold text-[#0E2B1F]">

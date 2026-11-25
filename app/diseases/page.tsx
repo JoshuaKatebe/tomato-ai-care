@@ -24,7 +24,11 @@ export default function DiseasesPage() {
         <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl space-y-2">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#E05A1E]">
+              <p className="inline-flex items-center gap-2 rounded-full border border-[#F3C6C8] bg-[#FDF2F2] px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#C8232C]">
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-1.5 rounded-full bg-[#C8232C]"
+                />
                 Project Blueprint &amp; Pathology Reference
               </p>
               <h1 className="font-display text-3xl font-semibold text-[#0E2B1F] sm:text-4xl">
@@ -39,7 +43,7 @@ export default function DiseasesPage() {
 
             <Link
               href="/dashboard"
-              className="inline-flex items-center gap-2 self-start whitespace-nowrap rounded-full bg-[#D4491A] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#B83C12]"
+              className="inline-flex items-center gap-2 self-start whitespace-nowrap rounded-full bg-[#C8232C] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_10px_24px_-12px_rgba(200,35,44,0.65)] transition-colors hover:bg-[#A61B22]"
             >
               Open Dashboard
               <ArrowRight className="h-4 w-4" />
@@ -50,7 +54,7 @@ export default function DiseasesPage() {
 
       <section className="mx-auto max-w-6xl space-y-6 px-4 sm:px-6">
         <div className="flex items-center gap-2">
-          <Layers className="h-4 w-4 text-[#E05A1E]" />
+          <Layers className="h-4 w-4 text-[#C8232C]" />
           <h2 className="font-display text-xl font-semibold text-[#0E2B1F]">
             Runtime Diagnostic Pipeline
           </h2>
@@ -60,9 +64,9 @@ export default function DiseasesPage() {
           {WORKFLOW_STEPS.map((step) => (
             <div
               key={step.num}
-              className="rounded-xl border border-[#DCE6DF] bg-white p-4"
+              className="rounded-xl border border-[#DCE6DF] border-t-2 border-t-[#C8232C] bg-white p-4"
             >
-              <span className="font-mono text-xs font-semibold text-[#E05A1E]">
+              <span className="font-mono text-xs font-semibold text-[#C8232C]">
                 {step.num}
               </span>
               <p className="mt-1 font-display text-base font-semibold text-[#0E2B1F]">
@@ -105,8 +109,8 @@ export default function DiseasesPage() {
           </div>
         </div>
 
-        <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-[#DCE6DF] bg-[#F1F6F3] p-4 text-xs text-[#4D6257]">
-          <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#E05A1E]" />
+        <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-[#F3C6C8] bg-[#FDF2F2] p-4 text-xs text-[#4D6257]">
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#C8232C]" />
           <p>
             Tomato AI Care is a decision-support aid only and complements rather
             than replaces professional agronomic advice.

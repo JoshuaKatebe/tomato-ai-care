@@ -79,7 +79,11 @@ export function LandingPage() {
             {...entryMotion(0)}
             className="space-y-6 lg:col-span-6"
           >
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#D4491A]">
+            <p className="inline-flex items-center gap-2 rounded-full border border-[#F3C6C8] bg-[#FDF2F2] px-3.5 py-1 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#C8232C]">
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-1.5 rounded-full bg-[#C8232C]"
+              />
               Tomato Foliar Diagnostics
             </p>
 
@@ -100,7 +104,7 @@ export function LandingPage() {
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <Link
                 href="/dashboard"
-                className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#D4491A] px-6 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-[#B83C12] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E2B1F] focus-visible:ring-offset-2"
+                className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#C8232C] px-6 py-3 text-sm font-semibold text-white shadow-[0_10px_24px_-12px_rgba(200,35,44,0.65)] transition-all duration-200 hover:bg-[#A61B22] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8232C] focus-visible:ring-offset-2"
               >
                 <span>Open Dashboard</span>
                 <ArrowRight className="h-4 w-4" strokeWidth={2} />
@@ -179,12 +183,17 @@ export function LandingPage() {
           </div>
 
           {/* Cell 2: Deep Botanical Metric & Class Cell */}
-          <div className="relative flex flex-col justify-between overflow-hidden rounded-2xl bg-[#0E2B1F] p-6 text-[#F6F8F5] sm:p-7 md:col-span-5">
+          <div className="relative flex flex-col justify-between overflow-hidden rounded-2xl border-t-4 border-t-[#C8232C] bg-[#0E2B1F] p-6 text-[#F6F8F5] sm:p-7 md:col-span-5">
             <BotanicalGridBackdrop tone="dark" />
             <div className="relative z-10 space-y-3">
-              <span className="font-display block text-6xl font-bold tracking-tight text-[#F6F8F5]">
-                10
-              </span>
+              <div className="flex items-baseline gap-3">
+                <span className="font-display block text-6xl font-bold tracking-tight text-[#F6F8F5]">
+                  10
+                </span>
+                <span className="inline-flex items-center rounded-full border border-[#C8232C]/50 bg-[#C8232C]/25 px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#F8B4B7]">
+                  Classes
+                </span>
+              </div>
               <h3 className="font-display text-xl font-semibold">
                 PlantVillage Tomato Leaf Classes
               </h3>
@@ -218,7 +227,7 @@ export function LandingPage() {
               <div className="space-y-3.5">
                 {PIPELINE_STAGES.map((stage) => (
                   <div key={stage.step} className="flex items-start gap-3">
-                    <span className="mt-0.5 shrink-0 font-mono text-xs font-bold text-[#D4491A]">
+                    <span className="mt-0.5 shrink-0 rounded-md border border-[#F3C6C8] bg-[#FDF2F2] px-1.5 py-0.5 font-mono text-[11px] font-bold text-[#C8232C]">
                       {stage.step}
                     </span>
                     <div>
@@ -290,9 +299,9 @@ export function LandingPage() {
               return (
                 <div
                   key={item.title}
-                  className="rounded-xl border border-[#D5E2D8] bg-[#F6F8F5] p-5"
+                  className="rounded-xl border border-[#D5E2D8] bg-[#F6F8F5] p-5 transition-colors hover:border-[#F3C6C8]"
                 >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#0E2B1F] text-[#F6F8F5]">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[#F3C6C8] bg-[#FDF2F2] text-[#C8232C]">
                     <Icon className="h-4 w-4" strokeWidth={1.75} />
                   </div>
                   <h3 className="mt-4 font-display text-base font-bold text-[#0E2B1F]">
@@ -313,7 +322,7 @@ export function LandingPage() {
             </p>
             <Link
               href="/dashboard"
-              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#D4491A] px-6 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-[#B83C12] active:scale-[0.98]"
+              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#C8232C] px-6 py-3 text-sm font-semibold text-white shadow-[0_10px_24px_-12px_rgba(200,35,44,0.65)] transition-all duration-200 hover:bg-[#A61B22] active:scale-[0.98]"
             >
               <span>Open Dashboard</span>
               <ArrowRight className="h-4 w-4" strokeWidth={2} />
