@@ -39,7 +39,19 @@ interface HealthResponse {
   };
 }
 
-export function HistoryView() {
+interface HistoryViewProps {
+  embedded?: boolean;
+  refreshKey?: number;
+  onRecordsChanged?: () => void;
+  onStartNewScan?: () => void;
+}
+
+export function HistoryView({
+  embedded = false,
+  refreshKey = 0,
+  onRecordsChanged,
+  onStartNewScan,
+}: HistoryViewProps = {}) {
   const [items, setItems] = useState<PredictionRecord[]>([]);
   const [total, setTotal] = useState(0);
   const [stats, setStats] = useState<PredictionStats>({
@@ -95,7 +107,7 @@ export function HistoryView() {
       loadHistory();
     }, 180);
     return () => clearTimeout(timer);
-  }, [loadHistory]);
+  }, [loadHistory, refreshKey]);
 
   const handleDelete = async (id: string) => {
     setDeletingId(id);
@@ -108,6 +120,7 @@ export function HistoryView() {
           setSelectedRecord(null);
         }
         await loadHistory();
+        onRecordsChanged?.();
       }
     } finally {
       setDeletingId(null);
@@ -119,72 +132,79 @@ export function HistoryView() {
     : "None yet";
 
   return (
-    <div className="mx-auto max-w-6xl space-y-8 px-4 py-8 sm:px-6 lg:py-10">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div className="space-y-1.5">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#E05A1E]">
-            Diagnostic Archive
-          </p>
-          <h1 className="font-display text-3xl font-semibold text-[#0E2B1F]">
-            Prediction History
-          </h1>
-          <p className="text-sm text-[#4D6257]">
-            Review past tomato leaf screenings, confidence scores, and
-            symptom observations.
-          </p>
-        </div>
+    <div
+      className={
+        embedded
+          ? "space-y-6"
+          : "mx-auto max-w-6xl space-y-8 px-4 py-8 sm:px-6 lg:py-10"
+      }
+    >
+      {!embedded && (
+        <>
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div className="space-y-1.5">
+              <h1 className="font-display text-3xl font-bold text-[#0E2B1F]">
+                Prediction History
+              </h1>
+              <p className="text-sm text-[#42594D]">
+                Review past tomato leaf screenings, confidence scores, and
+                symptom observations.
+              </p>
+            </div>
 
-        <Link
-          href="/"
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0E2B1F] px-4 py-2.5 text-sm font-semibold text-[#F9FAF8] transition-colors hover:bg-[#17402F]"
-        >
-          <ScanLine className="h-4 w-4" />
-          New Leaf Scan
-        </Link>
-      </div>
-
-      {/* KPI Strip */}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-2xl border border-[#DCE6DF] bg-white p-4">
-          <div className="flex items-center justify-between text-xs font-medium text-[#4D6257]">
-            <span>Total Scans</span>
-            <Activity className="h-4 w-4 text-[#0E2B1F]" />
+            <Link
+              href="/dashboard"
+              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#D4491A] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#B83C12]"
+            >
+              <ScanLine className="h-4 w-4" strokeWidth={1.75} />
+              Open Dashboard
+            </Link>
           </div>
-          <p className="mt-2 font-mono text-2xl font-bold text-[#0E2B1F]">
-            {stats.totalScans}
-          </p>
-        </div>
 
-        <div className="rounded-2xl border border-[#DCE6DF] bg-white p-4">
-          <div className="flex items-center justify-between text-xs font-medium text-[#4D6257]">
-            <span>Healthy Leaf Rate</span>
-            <Sprout className="h-4 w-4 text-emerald-700" />
-          </div>
-          <p className="mt-2 font-mono text-2xl font-bold text-[#0E2B1F]">
-            {stats.healthyRate.toFixed(1)}%
-          </p>
-        </div>
+          {/* KPI Strip */}
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="rounded-2xl border border-[#D5E2D8] bg-white p-4">
+              <div className="flex items-center justify-between text-xs font-medium text-[#42594D]">
+                <span>Total Scans</span>
+                <Activity className="h-4 w-4 text-[#0E2B1F]" />
+              </div>
+              <p className="mt-2 font-mono text-2xl font-bold text-[#0E2B1F]">
+                {stats.totalScans}
+              </p>
+            </div>
 
-        <div className="rounded-2xl border border-[#DCE6DF] bg-white p-4">
-          <div className="flex items-center justify-between text-xs font-medium text-[#4D6257]">
-            <span>Most Frequent Class</span>
-            <Filter className="h-4 w-4 text-[#E05A1E]" />
-          </div>
-          <p className="mt-2 truncate font-display text-lg font-semibold text-[#0E2B1F]">
-            {mostFrequentName}
-          </p>
-        </div>
+            <div className="rounded-2xl border border-[#D5E2D8] bg-white p-4">
+              <div className="flex items-center justify-between text-xs font-medium text-[#42594D]">
+                <span>Healthy Leaf Rate</span>
+                <Sprout className="h-4 w-4 text-emerald-700" />
+              </div>
+              <p className="mt-2 font-mono text-2xl font-bold text-[#0E2B1F]">
+                {stats.healthyRate.toFixed(1)}%
+              </p>
+            </div>
 
-        <div className="rounded-2xl border border-[#DCE6DF] bg-white p-4">
-          <div className="flex items-center justify-between text-xs font-medium text-[#4D6257]">
-            <span>Active Storage</span>
-            <Database className="h-4 w-4 text-[#0E2B1F]" />
+            <div className="rounded-2xl border border-[#D5E2D8] bg-white p-4">
+              <div className="flex items-center justify-between text-xs font-medium text-[#42594D]">
+                <span>Most Frequent Class</span>
+                <Filter className="h-4 w-4 text-[#D4491A]" />
+              </div>
+              <p className="mt-2 truncate font-display text-lg font-semibold text-[#0E2B1F]">
+                {mostFrequentName}
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-[#D5E2D8] bg-white p-4">
+              <div className="flex items-center justify-between text-xs font-medium text-[#42594D]">
+                <span>Active Storage</span>
+                <Database className="h-4 w-4 text-[#0E2B1F]" />
+              </div>
+              <p className="mt-2 font-display text-lg font-semibold text-[#0E2B1F]">
+                {dbLabel}
+              </p>
+            </div>
           </div>
-          <p className="mt-2 font-display text-lg font-semibold text-[#0E2B1F]">
-            {dbLabel}
-          </p>
-        </div>
-      </div>
+        </>
+      )}
 
       {/* Search & Filter Toolbar */}
       <div className="flex flex-col gap-3 rounded-2xl border border-[#DCE6DF] bg-[#F1F6F3] p-4 sm:flex-row sm:items-center">
@@ -244,12 +264,22 @@ export function HistoryView() {
               : "Try clearing the search term or switching the disease filter."}
           </p>
           {stats.totalScans === 0 && (
-            <Link
-              href="/"
-              className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#E05A1E] px-4 py-2 text-sm font-semibold text-white hover:bg-[#C94B13]"
-            >
-              Diagnose a Leaf
-            </Link>
+            onStartNewScan ? (
+              <button
+                type="button"
+                onClick={onStartNewScan}
+                className="mt-4 inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#D4491A] px-5 py-2 text-sm font-semibold text-white hover:bg-[#B83C12]"
+              >
+                Open Leaf Scanner
+              </button>
+            ) : (
+              <Link
+                href="/dashboard"
+                className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#D4491A] px-5 py-2 text-sm font-semibold text-white hover:bg-[#B83C12]"
+              >
+                Open Dashboard
+              </Link>
+            )
           )}
         </div>
       ) : (

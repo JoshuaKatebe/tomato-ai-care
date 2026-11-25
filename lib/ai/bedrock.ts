@@ -28,7 +28,8 @@ export class BedrockLeafClassifier implements LeafClassifierProvider {
     const startedAt = Date.now();
     const client = new BedrockRuntimeClient({
       region: this.region,
-      maxAttempts: 3,
+      maxAttempts: 5,
+      retryMode: "adaptive",
     });
 
     const command = new ConverseCommand({

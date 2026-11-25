@@ -38,10 +38,10 @@ export default function DiseasesPage() {
             </div>
 
             <Link
-              href="/"
-              className="inline-flex items-center gap-2 self-start rounded-xl bg-[#E05A1E] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#C94B13]"
+              href="/dashboard"
+              className="inline-flex items-center gap-2 self-start whitespace-nowrap rounded-full bg-[#D4491A] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#B83C12]"
             >
-              Open Leaf Classifier
+              Open Dashboard
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>

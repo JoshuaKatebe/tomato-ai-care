@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, Cpu, Database, History, ScanLine } from "lucide-react";
+import { BookOpen, Cpu, Database, History, LayoutDashboard } from "lucide-react";
 import { TomatoCalyxMark } from "@/components/BotanicalSvg";
 
 interface HealthPayload {
@@ -19,7 +19,12 @@ interface HealthPayload {
 }
 
 const NAV_ITEMS = [
-  { href: "/", label: "Diagnose", shortLabel: "Diagnose", icon: ScanLine },
+  {
+    href: "/dashboard",
+    label: "Dashboard",
+    shortLabel: "Dashboard",
+    icon: LayoutDashboard,
+  },
   { href: "/history", label: "History", shortLabel: "History", icon: History },
   {
     href: "/diseases",
@@ -69,10 +74,7 @@ export function Navbar() {
         >
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
-            const isActive =
-              item.href === "/"
-                ? pathname === "/"
-                : pathname.startsWith(item.href);
+            const isActive = pathname.startsWith(item.href);
 
             return (
               <Link

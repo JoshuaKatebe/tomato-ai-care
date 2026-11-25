@@ -22,8 +22,12 @@ function hasGeminiCredentials(): boolean {
 
 function hasBedrockCredentials(): boolean {
   return Boolean(
-    process.env.AWS_ACCESS_KEY_ID?.trim() &&
-      process.env.AWS_SECRET_ACCESS_KEY?.trim()
+    process.env.AWS_BEARER_TOKEN_BEDROCK?.trim() ||
+      process.env.AWS_PROFILE?.trim() ||
+      process.env.AWS_WEB_IDENTITY_TOKEN_FILE?.trim() ||
+      process.env.AWS_CONTAINER_CREDENTIALS_RELATIVE_URI?.trim() ||
+      (process.env.AWS_ACCESS_KEY_ID?.trim() &&
+        process.env.AWS_SECRET_ACCESS_KEY?.trim())
   );
 }
 
@@ -41,9 +45,8 @@ export function getActiveAiProvider(): LeafClassifierProvider {
   }
 
   if (mode === "bedrock") {
-    return hasBedrockCredentials()
-      ? new BedrockLeafClassifier()
-      : new LocalFallbackLeafClassifier();
+    // Allow AWS SDK v3 default SigV4 credential chain (aws login, IAM role, OIDC, or env vars)
+    return new BedrockLeafClassifier();
   }
 
   if (hasGeminiCredentials()) {
